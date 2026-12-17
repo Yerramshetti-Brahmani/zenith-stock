@@ -1,0 +1,138 @@
+ISSUE TAXONOMY VALIDATION REPORT
+================================
+
+Taxonomy input: /home/cse/hackathan/RT05_Project/data/raw/issue_taxonomy.csv
+Feedback-label input: /home/cse/hackathan/RT05_Project/data/raw/feedback_labels_train(1).csv
+Validated taxonomy output: /home/cse/hackathan/RT05_Project/data/processed/validated_issue_taxonomy.csv
+
+TAXONOMY OVERVIEW
+-----------------
+Taxonomy entries inspected: 33
+Feedback-label rows checked: 3,000
+Taxonomy issue_type_id values unique: True
+Missing taxonomy issue_type_id values: 0
+Duplicate issue_type_id occurrences beyond first: 0
+Duplicate issue_type_id values: none
+
+MISSING FIELDS
+--------------
+| Field | Missing | Missing % |
+|---|---:|---:|
+| issue_type_id | 0 | 0.00% |
+| issue_type | 0 | 0.00% |
+| description | 0 | 0.00% |
+| owner_function | 0 | 0.00% |
+| policy_severity_floor | 0 | 0.00% |
+| policy_reason | 25 | 75.76% |
+| is_actionable_category | 0 | 0.00% |
+| examples | 0 | 0.00% |
+
+POLICY SEVERITY FLOOR
+---------------------
+Allowed values checked: critical, high, low, medium
+Observed counts: {'high': 7, 'low': 25, 'medium': 1}
+Missing values: 0
+Invalid values: none
+
+IS_ACTIONABLE_CATEGORY
+-----------------------
+Allowed values checked: 0, 1
+Observed counts: {'0': 3, '1': 30}
+Missing values: 0
+Invalid values: none
+
+ALL TAXONOMY ENTRIES
+--------------------
+| issue_type_id | issue_type | policy_severity_floor | is_actionable_category | policy_reason status |
+|---|---|---|---:|---|
+| IT01 | Long checkout queue / slow billing | low | 1 | missing |
+| IT02 | Understaffing / staff shortage on floor | low | 1 | missing |
+| IT03 | Unhelpful or poorly trained staff | low | 1 | missing |
+| IT04 | Staff misconduct (abusive, harassment, cheating customers) | high | 1 | present |
+| IT05 | Staff welfare grievance | low | 1 | missing |
+| IT06 | Hygiene lapse (pests, dirty food areas, foul smell) | high | 1 | present |
+| IT07 | Store untidy / poor upkeep | low | 1 | missing |
+| IT08 | Physical safety hazard (wet floor, wiring, falling stock) | high | 1 | present |
+| IT09 | Roof leak / water seepage | low | 1 | missing |
+| IT10 | Refrigeration / cold-chain failure | high | 1 | present |
+| IT11 | Equipment breakdown (AC, lift, lights, scale, POS) | low | 1 | missing |
+| IT12 | Carry-bag charge / checkout packing | low | 1 | missing |
+| IT13 | Parking, access or store timings | low | 1 | missing |
+| IT14 | Out of stock / empty shelves | low | 1 | missing |
+| IT15 | Poor quality fresh produce | low | 1 | missing |
+| IT16 | Expired / near-expiry product on shelf | high | 1 | present |
+| IT17 | Foreign object / contamination in product | high | 1 | present |
+| IT18 | Allergen / ingredient labelling error | high | 1 | present |
+| IT19 | Shelf price vs bill price mismatch | low | 1 | missing |
+| IT20 | Promotion / offer not applied | low | 1 | missing |
+| IT21 | Private-label product quality | low | 1 | missing |
+| IT22 | Assortment request / product not carried | low | 1 | missing |
+| IT23 | Online order delivery delay / missed slot | low | 1 | missing |
+| IT24 | Wrong or missing items in online order | low | 1 | missing |
+| IT25 | Damaged or leaking items on delivery | low | 1 | missing |
+| IT26 | App / website crash, login or bug | low | 1 | missing |
+| IT27 | Payment failure / money debited but order failed | medium | 1 | present |
+| IT28 | Refund / return not processed | low | 1 | missing |
+| IT29 | Loyalty points / coupon problem | low | 1 | missing |
+| IT30 | Billing error at counter (double scan, wrong weight/qty) | low | 1 | missing |
+| NI01 | Praise / compliment | low | 0 | missing |
+| NI02 | General comment / suggestion / question | low | 0 | missing |
+| NI03 | Spam / irrelevant | low | 0 | missing |
+
+MISSING POLICY_REASON ENTRIES
+-----------------------------
+Missing policy_reason values: 25 of 33 (75.76%).
+Missing entries with low severity floor: 25 of 25.
+Present reasons by severity floor: {'high': 7, 'medium': 1}.
+The low-floor-only pattern is evidence that the blanks may be intentional, but the CSVs do not state that reasons are optional. No policy reasons were generated or filled.
+
+| issue_type_id | issue_type | description | owner_function | policy_severity_floor |
+|---|---|---|---|---|
+| IT01 | Long checkout queue / slow billing | Customers wait too long at billing; too few counters open; slow scanning. | Store Ops | low |
+| IT02 | Understaffing / staff shortage on floor | Not enough staff on the floor or at counters; absenteeism; shift gaps. | HR | low |
+| IT03 | Unhelpful or poorly trained staff | Staff indifferent, ignore customers, do not know products or policies (no abuse or cheating). | HR | low |
+| IT05 | Staff welfare grievance | Internal staff grievances: salary or incentive delays, overtime, weekly off, breaks, uniforms. | HR | low |
+| IT07 | Store untidy / poor upkeep | Clutter, cartons in aisles, messy or unlabelled shelves, broken trolleys (no hygiene risk). | Store Ops | low |
+| IT09 | Roof leak / water seepage | Water leaking from roof or AC ducts, seepage on walls or shelves, buckets kept in aisles. | Store Ops | low |
+| IT11 | Equipment breakdown (AC, lift, lights, scale, POS) | Non-refrigeration equipment broken: AC, lift/escalator, lights, weighing scale, billing machine, card machine. | Store Ops | low |
+| IT12 | Carry-bag charge / checkout packing | Complaints about being charged for carry bags, poor packing at checkout. | Store Ops | low |
+| IT13 | Parking, access or store timings | Parking problems, entry/exit access, ramp, store opened late or closed early. | Store Ops | low |
+| IT14 | Out of stock / empty shelves | Regular items not available, empty shelves, repeated stock-outs. | Supply Chain | low |
+| IT15 | Poor quality fresh produce | Rotten or stale fruits, vegetables, bread; poor fresh quality (not temperature-related). | Supply Chain | low |
+| IT19 | Shelf price vs bill price mismatch | Price on shelf tag differs from price charged at billing; wrong price tags. | Merchandising | low |
+| IT20 | Promotion / offer not applied | Advertised offer, discount or buy-one-get-one not applied at billing or online. | Merchandising | low |
+| IT21 | Private-label product quality | Saffron own-brand (Saffron Select / Saffron Kitchen) products: taste, texture, quantity, packaging quality. | Merchandising | low |
+| IT22 | Assortment request / product not carried | Store does not carry a product or variety customers want (not a temporary stock-out). | Merchandising | low |
+| IT23 | Online order delivery delay / missed slot | Home delivery late, missed slot, order not delivered. | Supply Chain | low |
+| IT24 | Wrong or missing items in online order | Items missing from delivery, wrong item or wrong variant delivered, substitution without consent. | Supply Chain | low |
+| IT25 | Damaged or leaking items on delivery | Items arrived broken, crushed, leaking or with torn packaging. | Supply Chain | low |
+| IT26 | App / website crash, login or bug | App or website not opening, crashing, login/OTP problems, cart or search bugs. | Digital | low |
+| IT28 | Refund / return not processed | Refund or return pending, refund amount wrong, no update on refund. | Digital | low |
+| IT29 | Loyalty points / coupon problem | Saffron Rewards points not credited or not redeemable, coupon code not working. | Digital | low |
+| IT30 | Billing error at counter (double scan, wrong weight/qty) | Honest billing mistakes at the counter: item scanned twice, wrong weight or quantity, wrong variant billed. | Store Ops | low |
+| NI01 | Praise / compliment | Positive feedback; nothing to fix. | None (not actionable) | low |
+| NI02 | General comment / suggestion / question | Neutral comments, questions, routine notes, second-hand chatter; not an operational problem. | None (not actionable) | low |
+| NI03 | Spam / irrelevant | Spam, adverts, gibberish, content unrelated to the store. | None (not actionable) | low |
+
+FEEDBACK LABEL REFERENCES
+-------------------------
+Missing label issue_type_id values: 0
+Label rows with unknown issue_type_id: 0
+Unknown issue_type_id values: none
+
+VALIDATION CHECKS
+-----------------
+taxonomy_entry_count_preserved: PASS
+all_issue_type_ids_present: PASS
+issue_type_ids_unique: PASS
+all_fields_except_policy_reason_populated: PASS
+policy_severity_floor_values_valid: PASS
+is_actionable_category_values_valid: PASS
+all_label_issue_type_ids_resolve: PASS
+all_missing_policy_reasons_listed: PASS
+all_original_taxonomy_values_preserved: PASS
+
+OVERALL RESULT: PASS WITH REVIEW
+25 policy_reason values remain missing and require confirmation of intended policy.
+
+The validated CSV preserves every source taxonomy row and value. Neither input CSV was modified.

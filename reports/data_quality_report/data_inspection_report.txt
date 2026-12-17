@@ -1,0 +1,267 @@
+DATA INSPECTION REPORT
+======================
+
+Filename: emerging_incidents_train.csv
+Rows: 1
+Columns: 7
+
+Column names and data types:
+  incident_id: str
+  store_ids: str
+  store_first_week_starts: str
+  issue_type_id: str
+  onset_week_start: str
+  naive_detect_week_start: str
+  last_week_start: str
+
+Missing values by column:
+  incident_id: 0 (0.00%)
+  store_ids: 0 (0.00%)
+  store_first_week_starts: 0 (0.00%)
+  issue_type_id: 0 (0.00%)
+  onset_week_start: 0 (0.00%)
+  naive_detect_week_start: 0 (0.00%)
+  last_week_start: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  incident_id: 0
+  issue_type_id: 0
+
+First 5 records:
+incident_id store_ids store_first_week_starts issue_type_id onset_week_start naive_detect_week_start last_week_start
+       EX-1  ST-D69EG              2026-04-27          IT17       2026-04-27              2026-05-18      2026-06-08
+
+Basic numerical statistics:
+  (No numerical columns)
+
+------------------------------------------------------------------------
+
+Filename: feedback.csv
+Rows: 39769
+Columns: 6
+
+Column names and data types:
+  feedback_id: str
+  channel: str
+  created_at: str
+  store_id: str
+  rating: float64
+  text: str
+
+Missing values by column:
+  feedback_id: 0 (0.00%)
+  channel: 0 (0.00%)
+  created_at: 0 (0.00%)
+  store_id: 10999 (27.66%)
+  rating: 17212 (43.28%)
+  text: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  feedback_id: 0
+  store_id: 28710
+
+First 5 records:
+feedback_id            channel          created_at store_id  rating                                                                                                                                                                                                                                                                                                                                                                                        text
+FB-6L75JYAC   staff_shift_note 2026-03-30T08:24:21 ST-ATCXB     NaN                                                                                                                                                                                                                                                                                                                                   F&V wastage adhigam, guavas azhugudhu, pending since yday
+FB-TVJBFYIU             in_app 2026-03-30T08:46:19      NaN     5.0                                                                                                                                                                                                                                                                                                                          billing wala neee mummy ko swb dhoondhne mein help ki thank u !! 🔥
+FB-82GN3F3P   staff_shift_note 2026-03-30T08:55:25 ST-WBHS8     NaN                                                                                                                                                                                                                                                                                                                                             fyi am visit accha raha, store upkeep ki taarif
+FB-YKTNHAXY             in_app 2026-03-30T09:00:31      NaN     4.0                                                                                                                                                                                                                                                                                                                                             Will there be an offer on noodles this weekend?
+FB-VGEVR4DH call_centre_ticket 2026-03-30T09:00:58 ST-EVSEI     NaN Agent: namaskar saffron retail mi snehal aapli kay madat karu shakte Customer: curd khalla ani ani potala infection zala nantar baghitla tar 3 divsanpurvi expire zala hota Agent: store che location sangu shakal ka Customer: saffron express vashi Agent: [inaudible] aikun vait vatla thoda vistarane sanga Customer: kaal zala Agent: mi complaint raise keli aahe 48 tasaat call yeil
+
+Basic numerical statistics:
+             rating
+count  22557.000000
+mean       2.779847
+std        1.312441
+min        1.000000
+25%        2.000000
+50%        3.000000
+75%        4.000000
+max        5.000000
+
+------------------------------------------------------------------------
+
+Filename: feedback_labels_train(1).csv
+Rows: 3000
+Columns: 4
+
+Column names and data types:
+  feedback_id: str
+  issue_type_id: str
+  severity: str
+  actionable: int64
+
+Missing values by column:
+  feedback_id: 0 (0.00%)
+  issue_type_id: 0 (0.00%)
+  severity: 0 (0.00%)
+  actionable: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  feedback_id: 0
+  issue_type_id: 2967
+
+First 5 records:
+feedback_id issue_type_id severity  actionable
+FB-008VGXRT          IT26   medium           0
+FB-01DV5UOU          IT26   medium           0
+FB-01LJOOR2          IT15      low           1
+FB-01TO5931          NI01      low           0
+FB-01YKMPY0          IT03   medium           1
+
+Basic numerical statistics:
+        actionable
+count  3000.000000
+mean      0.592000
+std       0.491545
+min       0.000000
+25%       0.000000
+50%       1.000000
+75%       1.000000
+max       1.000000
+
+------------------------------------------------------------------------
+
+Filename: issue_taxonomy.csv
+Rows: 33
+Columns: 8
+
+Column names and data types:
+  issue_type_id: str
+  issue_type: str
+  description: str
+  owner_function: str
+  policy_severity_floor: str
+  policy_reason: str
+  is_actionable_category: int64
+  examples: str
+
+Missing values by column:
+  issue_type_id: 0 (0.00%)
+  issue_type: 0 (0.00%)
+  description: 0 (0.00%)
+  owner_function: 0 (0.00%)
+  policy_severity_floor: 0 (0.00%)
+  policy_reason: 25 (75.76%)
+  is_actionable_category: 0 (0.00%)
+  examples: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  issue_type_id: 0
+
+First 5 records:
+issue_type_id                                                 issue_type                                                                                                description owner_function policy_severity_floor    policy_reason  is_actionable_category                                                                                               examples
+         IT01                         Long checkout queue / slow billing                                  Customers wait too long at billing; too few counters open; slow scanning.      Store Ops                   low              NaN                       1                     Waited 40 min at billing, only 2 counters open | Q at POS too long in evening peak
+         IT02                    Understaffing / staff shortage on floor                                     Not enough staff on the floor or at counters; absenteeism; shift gaps.             HR                   low              NaN                       1                         No one in fruits section to weigh | 3 staff absent today, managed with 2 tills
+         IT03                          Unhelpful or poorly trained staff              Staff indifferent, ignore customers, do not know products or policies (no abuse or cheating).             HR                   low              NaN                       1                     Asked for ragi flour, staff just shrugged | Floor boy did not know about the offer
+         IT04 Staff misconduct (abusive, harassment, cheating customers) Abusive language, shouting, harassment, physical aggression, deliberate overcharging or cheating by staff.             HR                  high staff misconduct                       1 Billing staff shouted and used abusive language | Guard called a customer a thief in front of everyone
+         IT05                                    Staff welfare grievance             Internal staff grievances: salary or incentive delays, overtime, weekly off, breaks, uniforms.             HR                   low              NaN                       1                                       Salary not credited yet | Weekly off cancelled again for 2 staff
+
+Basic numerical statistics:
+       is_actionable_category
+count               33.000000
+mean                 0.909091
+std                  0.291937
+min                  0.000000
+25%                  1.000000
+50%                  1.000000
+75%                  1.000000
+max                  1.000000
+
+------------------------------------------------------------------------
+
+Filename: store_master.csv
+Rows: 60
+Columns: 9
+
+Column names and data types:
+  store_id: str
+  store_name: str
+  city: str
+  state: str
+  region: str
+  format: str
+  size_sqft: int64
+  avg_weekly_footfall: int64
+  opened_date: str
+
+Missing values by column:
+  store_id: 0 (0.00%)
+  store_name: 0 (0.00%)
+  city: 0 (0.00%)
+  state: 0 (0.00%)
+  region: 0 (0.00%)
+  format: 0 (0.00%)
+  size_sqft: 0 (0.00%)
+  avg_weekly_footfall: 0 (0.00%)
+  opened_date: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  store_id: 0
+
+First 5 records:
+store_id                  store_name       city       state region          format  size_sqft  avg_weekly_footfall opened_date
+ST-001JY     Saffron Market Gariahat    Kolkata West Bengal   East  Saffron Market      22000                15450  2012-08-09
+ST-01XF3   Saffron Market Dharampeth     Nagpur Maharashtra   West  Saffron Market      13800                12900  2013-06-25
+ST-0C5WT     Saffron Market KK Nagar    Madurai  Tamil Nadu  South  Saffron Market      23100                15850  2012-06-01
+ST-0PMPC   Saffron Express Sector 35 Chandigarh  Chandigarh  North Saffron Express       4700                 5050  2020-10-16
+ST-1WYQW Saffron Express Sevoke Road   Siliguri West Bengal   East Saffron Express       5500                 4900  2021-06-29
+
+Basic numerical statistics:
+          size_sqft  avg_weekly_footfall
+count     60.000000            60.000000
+mean   25863.333333         19437.500000
+std    26245.754889         17990.109394
+min     2600.000000          2900.000000
+25%     4975.000000          4875.000000
+50%    16550.000000         12875.000000
+75%    23375.000000         18962.500000
+max    84600.000000         62500.000000
+
+------------------------------------------------------------------------
+
+Filename: week_calendar.csv
+Rows: 26
+Columns: 4
+
+Column names and data types:
+  week_index: int64
+  week_start: str
+  week_end: str
+  labelled_period: str
+
+Missing values by column:
+  week_index: 0 (0.00%)
+  week_start: 0 (0.00%)
+  week_end: 0 (0.00%)
+  labelled_period: 0 (0.00%)
+
+Exact duplicate rows: 0
+Duplicate values in likely ID columns:
+  (No likely ID columns identified)
+
+First 5 records:
+ week_index week_start   week_end labelled_period
+          1 2026-03-30 2026-04-05           train
+          2 2026-04-06 2026-04-12           train
+          3 2026-04-13 2026-04-19           train
+          4 2026-04-20 2026-04-26           train
+          5 2026-04-27 2026-05-03           train
+
+Basic numerical statistics:
+       week_index
+count   26.000000
+mean    13.500000
+std      7.648529
+min      1.000000
+25%      7.250000
+50%     13.500000
+75%     19.750000
+max     26.000000
+
+------------------------------------------------------------------------

@@ -1,0 +1,102 @@
+RT-05 Voice-of-Store Engine — Missing Data Investigation
+==========================================================
+
+Scope: Read-only analysis of data/raw/feedback.csv and data/raw/issue_taxonomy.csv.
+For exact store-name mention counts only, store_master.csv was read to obtain the existing store-name vocabulary. No store IDs were inferred or assigned. No source dataset was changed.
+
+TASK 1 — Missing feedback store IDs
+--------------------------------------
+
+Overall: 10,999 of 39,769 rows are missing store_id (27.66%).
+
+| Channel | Rows | Missing store_id | Missing % | Present |
+|---|---:|---:|---:|---:|
+| call_centre_ticket | 8,480 | 1,866 | 22.00% | 6,614 |
+| in_app | 13,340 | 5,998 | 44.96% | 7,342 |
+| online_review | 9,602 | 3,135 | 32.65% | 6,467 |
+| staff_shift_note | 8,347 | 0 | 0.00% | 8,347 |
+
+Monthly pattern (all channels combined):
+
+| Month | Rows | Missing store_id | Missing % |
+|---|---:|---:|---:|
+| 2026-03 | 361 | 96 | 26.59% |
+| 2026-04 | 6,171 | 1,661 | 26.92% |
+| 2026-05 | 6,839 | 1,848 | 27.02% |
+| 2026-06 | 6,242 | 1,736 | 27.81% |
+| 2026-07 | 6,656 | 1,817 | 27.30% |
+| 2026-08 | 7,472 | 2,155 | 28.84% |
+| 2026-09 | 6,028 | 1,686 | 27.97% |
+
+Other-field clues (missing-store_id rows):
+- `feedback_id`, `channel`, `created_at`, and `rating` are not store identifiers; the data contains no structured alternate store-key column.
+- `text` is non-empty in all 10,999 missing-ID rows. It contains a complete exact store-name phrase in 841 rows (7.65%), mentioning 58 of 60 store names; no row matched more than one complete store name.
+- 0 rows matched a city name from store_master; 5,066 contained a generic `store`/`branch`/`outlet`/`location` term; 0 contained a token matching the store-ID format `ST-` plus five alphanumeric characters.
+- Exact store-name mentions are candidate human-review clues only: free text can discuss another location or be ambiguous. No store ID has been inferred or filled.
+- Missing store-ID rates are strongly channel-dependent (0% for staff_shift_note, 22.00% for call_centre_ticket, 32.65% for online_review, 44.96% for in_app). By month, combined rates range from 26.59% to 28.84%, with no large month-to-month discontinuity in this summary.
+
+TASK 2 — Missing feedback ratings
+------------------------------------
+
+| Channel | Rows | Ratings present | Ratings missing | Missing % |
+|---|---:|---:|---:|---:|
+| call_centre_ticket | 8,480 | 0 | 8,480 | 100.00% |
+| in_app | 13,340 | 13,340 | 0 | 0.00% |
+| online_review | 9,602 | 9,217 | 385 | 4.01% |
+| staff_shift_note | 8,347 | 0 | 8,347 | 100.00% |
+
+Observed rating distribution (percentages are within ratings present for that channel):
+
+| Channel | 1 (n, %) | 2 (n, %) | 3 (n, %) | 4 (n, %) | 5 (n, %) | Mean | Median |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| call_centre_ticket | — | — | — | — | — | — | — |
+| in_app | 2,547 (19.09%) | 3,212 (24.08%) | 3,596 (26.96%) | 2,086 (15.64%) | 1,899 (14.24%) | 2.818 | 3.0 |
+| online_review | 2,086 (22.63%) | 2,218 (24.06%) | 2,295 (24.90%) | 1,390 (15.08%) | 1,228 (13.32%) | 2.724 | 3.0 |
+| staff_shift_note | — | — | — | — | — | — | — |
+
+Observation: call_centre_ticket (8,480/8,480) and staff_shift_note (8,347/8,347) have no ratings; in_app has ratings on all 13,340 rows; online_review is missing 385/9,602 (4.01%). The complete channel-specific absence strongly suggests ratings are structurally not collected or not applicable in the first two channels, while online_review has limited sporadic missingness. The CSV alone does not establish the collection policy. Among rated rows, in_app mean=2.818 and online_review mean=2.724; both medians are 3. Rating categories 1–5 are present, with no out-of-range values observed.
+
+TASK 3 — Missing taxonomy policy reasons
+------------------------------------------
+
+25 of 33 taxonomy entries have a missing policy_reason (75.76%). Entries:
+
+| issue_type_id | issue_type | description | owner_function | policy_severity_floor |
+|---|---|---|---|---|
+| IT01 | Long checkout queue / slow billing | Customers wait too long at billing; too few counters open; slow scanning. | Store Ops | low |
+| IT02 | Understaffing / staff shortage on floor | Not enough staff on the floor or at counters; absenteeism; shift gaps. | HR | low |
+| IT03 | Unhelpful or poorly trained staff | Staff indifferent, ignore customers, do not know products or policies (no abuse or cheating). | HR | low |
+| IT05 | Staff welfare grievance | Internal staff grievances: salary or incentive delays, overtime, weekly off, breaks, uniforms. | HR | low |
+| IT07 | Store untidy / poor upkeep | Clutter, cartons in aisles, messy or unlabelled shelves, broken trolleys (no hygiene risk). | Store Ops | low |
+| IT09 | Roof leak / water seepage | Water leaking from roof or AC ducts, seepage on walls or shelves, buckets kept in aisles. | Store Ops | low |
+| IT11 | Equipment breakdown (AC, lift, lights, scale, POS) | Non-refrigeration equipment broken: AC, lift/escalator, lights, weighing scale, billing machine, card machine. | Store Ops | low |
+| IT12 | Carry-bag charge / checkout packing | Complaints about being charged for carry bags, poor packing at checkout. | Store Ops | low |
+| IT13 | Parking, access or store timings | Parking problems, entry/exit access, ramp, store opened late or closed early. | Store Ops | low |
+| IT14 | Out of stock / empty shelves | Regular items not available, empty shelves, repeated stock-outs. | Supply Chain | low |
+| IT15 | Poor quality fresh produce | Rotten or stale fruits, vegetables, bread; poor fresh quality (not temperature-related). | Supply Chain | low |
+| IT19 | Shelf price vs bill price mismatch | Price on shelf tag differs from price charged at billing; wrong price tags. | Merchandising | low |
+| IT20 | Promotion / offer not applied | Advertised offer, discount or buy-one-get-one not applied at billing or online. | Merchandising | low |
+| IT21 | Private-label product quality | Saffron own-brand (Saffron Select / Saffron Kitchen) products: taste, texture, quantity, packaging quality. | Merchandising | low |
+| IT22 | Assortment request / product not carried | Store does not carry a product or variety customers want (not a temporary stock-out). | Merchandising | low |
+| IT23 | Online order delivery delay / missed slot | Home delivery late, missed slot, order not delivered. | Supply Chain | low |
+| IT24 | Wrong or missing items in online order | Items missing from delivery, wrong item or wrong variant delivered, substitution without consent. | Supply Chain | low |
+| IT25 | Damaged or leaking items on delivery | Items arrived broken, crushed, leaking or with torn packaging. | Supply Chain | low |
+| IT26 | App / website crash, login or bug | App or website not opening, crashing, login/OTP problems, cart or search bugs. | Digital | low |
+| IT28 | Refund / return not processed | Refund or return pending, refund amount wrong, no update on refund. | Digital | low |
+| IT29 | Loyalty points / coupon problem | Saffron Rewards points not credited or not redeemable, coupon code not working. | Digital | low |
+| IT30 | Billing error at counter (double scan, wrong weight/qty) | Honest billing mistakes at the counter: item scanned twice, wrong weight or quantity, wrong variant billed. | Store Ops | low |
+| NI01 | Praise / compliment | Positive feedback; nothing to fix. | None (not actionable) | low |
+| NI02 | General comment / suggestion / question | Neutral comments, questions, routine notes, second-hand chatter; not an operational problem. | None (not actionable) | low |
+| NI03 | Spam / irrelevant | Spam, adverts, gibberish, content unrelated to the store. | None (not actionable) | low |
+
+Observation: all 25 missing reasons have `policy_severity_floor=low`; all 8 non-missing reasons correspond to elevated floors (7 high and 1 medium). This consistent alignment is evidence that the blanks may be intentional for low-floor categories, but there is no data dictionary or explicit rule here proving that low-floor reasons are not required.
+- Missing reasons by floor: {'low': 25}.
+- Present reasons by floor: {'high': 7, 'medium': 1}.
+
+SAFE HANDLING RECOMMENDATIONS
+-------------------------------
+- Missing `store_id`: preserve missing values; do not generate IDs from channel, timestamp, rating, or free text. For the 841 exact store-name text candidates, use a documented human-verification workflow against an authoritative source before any separately approved enrichment; retain provenance and leave unresolved rows missing.
+- Missing `rating`: preserve nulls and do not substitute 0 or a synthetic score. Treat ratings as not collected/not applicable for call_centre_ticket and staff_shift_note only if the channel definition is confirmed; report in_app and online_review rating summaries separately, with online_review missingness disclosed.
+- Missing `policy_reason`: preserve nulls. Do not invent reason text or silently replace it with a generic value. Confirm with the taxonomy owner whether low-floor entries intentionally require no reason; if so, document that rule separately rather than altering source values.
+
+No source CSV was modified, cleaned, or imputed during this investigation.

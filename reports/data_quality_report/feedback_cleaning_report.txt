@@ -1,0 +1,45 @@
+FEEDBACK CLEANING REPORT
+========================
+
+Input: /home/cse/hackathan/RT05_Project/data/raw/feedback.csv
+Cleaned output: /home/cse/hackathan/RT05_Project/data/processed/cleaned_feedback.csv
+Store ID review file: /home/cse/hackathan/RT05_Project/data/processed/store_id_recovery_review.csv
+
+Original records: 39,769
+Cleaned records: 39,769
+Feedback IDs unique: True
+Rows involved in duplicate feedback IDs: 0
+Duplicate feedback ID occurrences beyond first: 0
+
+Missing store_id values preserved: 10,999
+Human-review rows written: 10,999
+Human-review candidate statuses:
+  no_exact_name_match: 10,158
+  single_exact_name_candidate: 841
+Candidate matches are not verified store assignments. The cleaned store_id column is unchanged; no candidate is assigned automatically.
+
+Missing rating values preserved: 17,212
+
+Text handling:
+  original_text is an unchanged copy of the input text column.
+  clean_text uses NFC, removes Cc control characters by replacing them with spaces, and collapses whitespace.
+  Punctuation, wording, regional languages, transliteration, and emoji are otherwise preserved; no translation or spelling correction is performed.
+  Source texts changed by normalization: 90
+  Control characters encountered: 0
+  Nonempty source texts that became empty: 0
+
+Timestamp handling:
+  created_at is parsed as an ISO-8601 datetime; created_at_original preserves the source string.
+  Missing source timestamps: 0
+  Non-missing timestamps that failed conversion: 0
+  Conversion failure samples: none
+
+Validation checks:
+  row_count_preserved: PASS
+  feedback_ids_preserved_in_order: PASS
+  original_text_preserved: PASS
+  missing_ratings_preserved: PASS
+  store_ids_unchanged: PASS
+  nonempty_text_remains_nonempty: PASS
+
+Source dataset was read only. No records were deleted, no missing ratings were imputed, and no store IDs were invented or assigned.

@@ -1,0 +1,26 @@
+FEEDBACK TEXT PREPROCESSING REPORT
+==================================
+
+Input: /home/cse/hackathan/RT05_Project/data/processed/cleaned_feedback.csv
+Output: /home/cse/hackathan/RT05_Project/data/processed/preprocessed_feedback.csv
+
+Input rows: 39,769
+Output rows: 39,769
+Text source column: clean_text
+Null source text values: 0
+Empty source text values: 0
+Empty values after preprocessing: 0
+Text values changed by normalization: 0
+Control characters replaced with spaces: 0
+
+Preprocessing is deterministic: apply Unicode NFC, replace Cc control characters with spaces, collapse consecutive whitespace, and trim leading/trailing whitespace.
+No words, negations, numbers, punctuation, emojis, or operational details are removed. No translation or spelling correction is used.
+The original_text column is preserved; preprocessed_text is a separate column. Null values remain null and empty text remains empty.
+
+Validation checks:
+  row_count_preserved: PASS
+  original_text_preserved: PASS
+  input_columns_preserved: PASS
+  feedback_ids_preserved_in_order: PASS
+
+The input file was read only and was not modified.
